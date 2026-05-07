@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Life · Для новичков и продвинутых</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-switch">
+        <button id="themeToggle" class="btn btn-icon">☀️ / 🌙</button>
+    </div>
+    <div class="container">
+        <header>
+            <h1>workout<span class="accent">.</span>life</h1>
+            <p class="subtitle">Программа для любого уровня: от первых подтягиваний до сложных выходов</p>
+            <p class="subtitle-note">Выбери свою цель и следуй плану — новичок или продвинутый, результат неизбежен</p>
+        </header>
+
+        <!-- Сетка упражнений (генерируется JS) -->
+        <section>
+            <h2><strong>Упражнения с техникой выполнения</strong></h2>
+            <div class="grid" id="exerciseGrid"></div>
+        </section>
+
+        <!-- Методика Vladowar -->
+        <section class="highlight-box">
+            <h2 style="margin-top:0; border:none;">Методика от Vladowar</h2>
+            <p style="color:var(--text-secondary); margin-bottom:1.5rem;">Проверенный путь к резкому росту повторений — подходит и новичкам, и опытным.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:1.5rem;">
+                <div style="flex:1; min-width:200px;">
+                    <h4 class="accent" style="margin-bottom:0.5rem;">Подтягивания</h4>
+                    <p style="color:var(--text-secondary); font-size:0.9rem;">
+                        Лесенка: 1,2,3,4,5,4,3,2,1 с отдыхом 30–60 сек.<br>
+                        3 раза в неделю. Прибавляйте по 1 повторению в вершине каждые 2 недели.
+                    </p>
+                </div>
+                <div style="flex:1; min-width:200px;">
+                    <h4 class="accent" style="margin-bottom:0.5rem;">Отжимания</h4>
+                    <p style="color:var(--text-secondary); font-size:0.9rem;">
+                        Пирамида: 10,9,8...1 с паузой 20 сек.<br>
+                        После каждой тренировки увеличивайте общее количество на 2–3 повторения.
+                    </p>
+                </div>
+                <div style="flex:1; min-width:200px;">
+                    <h4 class="accent" style="margin-bottom:0.5rem;">Совет мастера</h4>
+                    <p style="color:var(--text-secondary); font-size:0.9rem;">
+                        «Никогда не доводите мышцы до жжения – это убивает прогресс. Лучше больше подходов с идеальной техникой.»
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивный план -->
+        <section class="plan-section">
+            <h2 style="border:none; margin-bottom:0.2rem;">Твой недельный план</h2>
+            <p style="color:var(--text-secondary); margin-bottom:1.8rem;">Передвинь ползунки — получи готовую программу</p>
+            <div class="slider-group">
+                <div class="slider-item">
+                    <label for="pullupMax">Максимум подтягиваний</label>
+                    <input type="range" id="pullupMax" min="1" max="25" value="8">
+                    <div class="value-display" id="pullupValue">8</div>
+                </div>
+                <div class="slider-item">
+                    <label for="pushupMax">Максимум отжиманий</label>
+                    <input type="range" id="pushupMax" min="5" max="60" value="20">
+                    <div class="value-display" id="pushupValue">20</div>
+                </div>
+            </div>
+            <div id="plan-output"></div>
+            <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                <button id="generatePlanBtn" class="btn">🔄 Обновить расчёт</button>
+                <button id="openTimerBtn" class="btn">⏱️ Таймер отдыха</button>
+            </div>
+            <div id="recordDisplay" style="margin-top:1.2rem; font-size:0.85rem; color:var(--text-secondary);"></div>
+        </section>
+
+        <!-- Советы -->
+        <section>
+            <h2>Полезные советы</h2>
+            <div class="advice-grid" id="adviceGrid"></div>
+        </section>
+
+        <footer>
+            <p>© workout.life · сила в простоте · для новичков и атлетов</p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно: детали техники -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle" class="accent"></h3>
+            <p id="modalContent"></p>
+            <div id="modalImage" class="modal-photo"></div>
+            <button class="btn close-modal-btn" style="margin-top:1rem;">закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно: таймер -->
+    <div id="timerModal" class="modal">
+        <div class="modal-content timer-content">
+            <h3 class="accent">⏱️ Таймер отдыха</h3>
+            <div class="timer-display" id="timerDisplay">02:00</div>
+            <div class="timer-controls">
+                <input type="number" id="timerInput" value="120" min="10" max="600" step="10">
+                <span>сек</span>
+                <button id="startTimerBtn" class="btn">Старт</button>
+                <button id="stopTimerBtn" class="btn">Стоп</button>
+            </div>
+            <button class="btn close-modal-btn">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
